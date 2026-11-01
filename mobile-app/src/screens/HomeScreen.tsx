@@ -409,8 +409,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               style={[styles.toolkitCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
               onPress={() =>
                 Alert.alert(
-                  'Soil Test',
-                  'Soil test results are not available yet. Add verified lab results before using this tool.'
+                  language === 'hi' ? 'मिट्टी जांच' : 'Soil Test',
+                  language === 'hi'
+                    ? 'मिट्टी परीक्षण परिणाम अभी उपलब्ध नहीं हैं। इस सुविधा का उपयोग करने से पहले सत्यापित लैब परिणाम जोड़ें।'
+                    : 'Soil test results are not available yet. Add verified lab results before using this tool.'
                 )
               }
             >
@@ -426,8 +428,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               style={[styles.toolkitCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
               onPress={() =>
                 Alert.alert(
-                  'Farm Map',
-                  'Farm mapping is coming soon. No field boundary or survey data is available yet.'
+                  language === 'hi' ? 'खेत नक्शा' : 'Farm Map',
+                  language === 'hi'
+                    ? 'खेत मानचित्रण जल्द आ रहा है। अभी कोई सीमा या सर्वेक्षण डेटा उपलब्ध नहीं है।'
+                    : 'Farm mapping is coming soon. No field boundary or survey data is available yet.'
                 )
               }
             >
@@ -820,10 +824,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  brandLogoEmoji: {
-    fontSize: 16,
-    includeFontPadding: false,
-  },
   brandTitleText: {
     fontSize: 17,
     fontWeight: '800',
@@ -848,17 +848,6 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: '800',
     marginTop: 2,
-  },
-  emojiGlyph: {
-    fontSize: 22,
-    fontWeight: 'normal',
-    includeFontPadding: false,
-    paddingHorizontal: 4,
-    lineHeight: 32,
-  },
-  cursorText: {
-    color: '#0D6832',
-    fontWeight: '400',
   },
   locationButton: {
     flexDirection: 'row',

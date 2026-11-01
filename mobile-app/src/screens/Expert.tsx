@@ -897,19 +897,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800',
   },
-  icarBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    borderRadius: 8,
-    gap: 3,
-  },
-  icarBadgeText: {
-    fontSize: 9,
-    fontFamily: 'monospace',
-    fontWeight: '800',
-  },
   expertTitle: {
     fontSize: 12,
     fontWeight: '600',
