@@ -1,48 +1,38 @@
 import { Platform } from 'react-native';
 import { authStorage } from './authStorage';
 
-// ─── Host PC's Wi-Fi LAN IP (updated to current subnet) ───
-const HOST_LAN_IP = '192.168.1.36';
-const DEFAULT_LAN_API = `http://${HOST_LAN_IP}:8000`;
-const ALT_LAN_APIS = ['http://192.168.1.36:8000', 'http://192.168.1.43:8000', 'http://192.168.0.165:8000'];
+// mobile-app/src/services/apiClient.ts
 
-// User-override via .env
-export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || DEFAULT_LAN_API;
+const PROD_API_URL = 'https://plantscientist-backend.onrender.com';
+export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL;
 
-// ─── Smart candidate list based on platform & connection type ───
 function buildCandidateBases(): string[] {
-  // If we already found a working base, always try it first
   const bases: string[] = [];
-  if (cachedWorkingBaseUrl) bases.push(cachedWorkingBaseUrl);
 
-  if (Platform.OS === 'web') {
-    // Web: same-origin or explicit URL
-    bases.push(API_BASE_URL);
-    bases.push('http://localhost:8000');
-  } else if (Platform.OS === 'android') {
-    // Android physical device via USB: adb reverse makes localhost work
-    bases.push('http://localhost:8000');
-    // User-override from .env if defined
-    if (API_BASE_URL) bases.push(API_BASE_URL);
-    // Primary LAN IP (works over current Wi-Fi)
-    bases.push(DEFAULT_LAN_API);
-    // Fallback LAN IPs
-    for (const alt of ALT_LAN_APIS) {
-      bases.push(alt);
-    }
-    // Android emulator special IP
-    bases.push('http://10.0.2.2:8000');
-  } else {
-    // iOS simulator: localhost works directly
-    bases.push('http://localhost:8000');
-    if (API_BASE_URL) bases.push(API_BASE_URL);
-    bases.push(DEFAULT_LAN_API);
-    for (const alt of ALT_LAN_APIS) {
-      bases.push(alt);
-    }
+  // 1. If a working URL was cached in this session, use it
+  if (cachedWorkingBaseUrl) {
+    bases.push(cachedWorkingBaseUrl);
   }
 
-  // De-duplicate while preserving order
+  // 2. If .env specifies a live HTTPS production URL (like Render), ONLY try that!
+  if (API_BASE_URL && API_BASE_URL.startsWith('https://')) {
+    bases.push(API_BASE_URL.trim());
+    return bases; // Skip all local 8000 fallbacks completely
+  }
+
+  // 3. If in Release mode, strictly production
+  if (!__DEV__) {
+    bases.push(PROD_API_URL);
+    return bases;
+  }
+
+  // 4. In Local Dev (__DEV__ === true) without an HTTPS override:
+  if (API_BASE_URL) bases.push(API_BASE_URL.trim());
+  bases.push('http://localhost:8000');
+  bases.push('http://192.168.1.36:8000');
+  bases.push('http://10.0.2.2:8000');
+  bases.push(PROD_API_URL);
+
   return [...new Set(bases)];
 }
 

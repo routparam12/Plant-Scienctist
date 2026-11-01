@@ -50,7 +50,7 @@ export const WeatherAdvisoryModal: React.FC<WeatherAdvisoryModalProps> = ({
   visible,
   language = 'en',
   weatherData,
-  activeCropName = 'Tomato',
+  activeCropName,
   isRefreshingGps = false,
   onRefreshGps,
   onClose,
@@ -214,7 +214,7 @@ export const WeatherAdvisoryModal: React.FC<WeatherAdvisoryModalProps> = ({
                       : 'Optimal Spray Window'}
                   </Text>
                 </View>
-                <Text style={styles.sprayCropBadge}>{activeCropName} • Crop Care</Text>
+                <Text style={styles.sprayCropBadge}>{activeCropName ? `${activeCropName} • ` : ''}Crop Care</Text>
               </View>
 
               <Text style={styles.sprayHeadline}>{dayHeadline}</Text>
