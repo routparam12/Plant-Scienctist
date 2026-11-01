@@ -2,8 +2,11 @@
 
 import os
 import re
+import logging
 from typing import Optional, List, Dict, Any, Union
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 # ICAR-aligned agricultural diagnosis knowledge base for offline fallback
 PLANT_KNOWLEDGE_BASE = [
@@ -119,7 +122,7 @@ Instructions:
                 clean_text = response.text.strip().replace("*", "").replace("#", "").strip()
                 return clean_text
         except Exception as e:
-            print(f"Gemini voice diagnosis fallback: {e}")
+            logger.error(f"Gemini voice diagnosis call failed: {e}. Firing offline fallback.", exc_info=True)
 
     # Fallback: Knowledge-base keyword & crop matching
     lower_query = query.lower()
@@ -299,7 +302,27 @@ Critical Guidelines:
                     source="gemini_ai",
                 )
         except Exception as e:
-            print(f"Gemini structured diagnosis warning: {e}. Falling back to knowledge base.")
+            logger.error(f"Gemini structured diagnosis call failed: {e}. Firing offline fallback.", exc_info=True)
+            try:
+                from langfuse import get_client
+                lf_client = get_client()
+                lf_client.update_current_trace(
+                    tags=["gemini_call_failed", "offline_fallback"],
+                    metadata={"gemini_error": str(e), "fallback_reason": "api_failure"},
+                )
+            except Exception as lf_err:
+                logger.debug(f"Langfuse trace update notice: {lf_err}")
+    else:
+        logger.info("Genuine offline mode: Gemini client not initialized, serving knowledge-base reference.")
+        try:
+            from langfuse import get_client
+            lf_client = get_client()
+            lf_client.update_current_trace(
+                tags=["genuine_offline"],
+                metadata={"fallback_reason": "no_api_key"},
+            )
+        except Exception:
+            pass
 
     # 2. Knowledge-Base Resilient Fallback
     lower_query = clean_query.lower()
