@@ -294,7 +294,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const currentFarm = farms[0];
   const allCrops = crops;
-  const activeCropName = allCrops[0]?.name || 'Tomato';
+  const priorityTasks = allCrops.flatMap((crop) =>
+    (crop.tasks || [])
+      .filter((task: any) => !task.completed)
+      .map((task: any) => ({ ...task, cropName: crop.name || crop.custom_name || '' }))
+  );
 
   const filteredCrops =
     selectedCategory === 'All'
@@ -405,8 +409,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               style={[styles.toolkitCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
               onPress={() =>
                 Alert.alert(
-                  'Soil Health Status',
-                  'Red Loamy Soil • Organic Carbon: 0.68% (Optimal) • Soil pH: 6.8 • Available Nitrogen: 280 kg/ha'
+                  language === 'hi' ? 'मिट्टी जांच' : 'Soil Test',
+                  language === 'hi'
+                    ? 'मिट्टी परीक्षण परिणाम अभी उपलब्ध नहीं हैं। इस सुविधा का उपयोग करने से पहले सत्यापित लैब परिणाम जोड़ें।'
+                    : 'Soil test results are not available yet. Add verified lab results before using this tool.'
                 )
               }
             >
@@ -422,8 +428,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               style={[styles.toolkitCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
               onPress={() =>
                 Alert.alert(
-                  'Farm Satellite Boundaries',
-                  `Main Farm: ${currentFarm?.totalAcreage || 14.5} Acres\nSoil Type: Alluvial Loam\nSurvey No: 412/A, ${displayedLocation}`
+                  language === 'hi' ? 'खेत नक्शा' : 'Farm Map',
+                  language === 'hi'
+                    ? 'खेत मानचित्रण जल्द आ रहा है। अभी कोई सीमा या सर्वेक्षण डेटा उपलब्ध नहीं है।'
+                    : 'Farm mapping is coming soon. No field boundary or survey data is available yet.'
                 )
               }
             >
@@ -470,7 +478,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <View>
               <View style={styles.tempRow}>
                 <Text style={[styles.tempText, { color: colors.textPrimary }]}>
-                  {weatherData ? `${weatherData.temperature}°C` : '29°C'}
+                  {weatherData ? `${weatherData.temperature}°C` : '—'}
                 </Text>
                 <Text style={[styles.tempLocText, { color: colors.textSecondary }]}>
                   {displayedLocation}
@@ -479,7 +487,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <Text style={[styles.weatherSubtext, { color: colors.textMuted }]}>
                 {weatherData
                   ? `${weatherData.conditionLabel} • Humidity ${weatherData.humidity}% • Wind ${weatherData.windSpeed} km/h`
-                  : 'Partly Cloudy • Humidity 76% • Wind 9 km/h'}
+                  : (language === 'hi' ? 'मौसम डेटा उपलब्ध नहीं है' : 'Weather data is unavailable')}
               </Text>
             </View>
 
@@ -575,35 +583,31 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>
             {language === 'hi' ? 'प्राथमिक खेत कार्य' : 'Priority Field Tasks'}
           </Text>
-          <View style={[styles.taskCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
-            <View style={styles.taskIconCircle}>
-              <AlertCircle size={18} color="#D97706" />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.taskTitle, { color: colors.textPrimary }]}>
-                {language === 'hi' ? 'सूक्ष्म पोषक तत्व + बोरॉन 20% का पर्णीय छिड़काव' : 'Foliar spray with Micronutrients + Boron 20%'}
-              </Text>
-              <Text style={[styles.taskMeta, { color: colors.textMuted }]}>
-                {language === 'hi' ? 'टमाटर • शुक्रवार, सुबह 8:00 • उच्च प्राथमिकता' : 'Tomato • Friday, 8:00 AM • High Priority'}
+          {priorityTasks.length === 0 ? (
+            <View style={[styles.taskCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
+              <View style={styles.taskIconCircle}>
+                <Calendar size={18} color={colors.textMuted} />
+              </View>
+              <Text style={[styles.taskMeta, { color: colors.textMuted, flex: 1 }]}>
+                {language === 'hi' ? 'अभी कोई निर्धारित खेत कार्य नहीं है।' : 'No field tasks are scheduled yet.'}
               </Text>
             </View>
-            <CheckCircle2 size={20} color={colors.textMuted} />
-          </View>
-
-          <View style={[styles.taskCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
-            <View style={styles.taskIconCircle}>
-              <Calendar size={18} color="#2563EB" />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.taskTitle, { color: colors.textPrimary }]}>
-                {language === 'hi' ? 'तीसरी सिंचाई से पहले 30 किग्रा/एकड़ यूरिया डालें' : 'Top dress Urea @ 30kg/acre before 3rd irrigation'}
-              </Text>
-              <Text style={[styles.taskMeta, { color: colors.textMuted }]}>
-                {language === 'hi' ? 'गेहूं (GW-496) • शनिवार सुबह • मध्यम' : 'Wheat (GW-496) • Saturday Morning • Medium'}
-              </Text>
-            </View>
-            <CheckCircle2 size={20} color={colors.textMuted} />
-          </View>
+          ) : (
+            priorityTasks.map((task: any) => (
+              <View key={task.id} style={[styles.taskCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
+                <View style={styles.taskIconCircle}>
+                  <AlertCircle size={18} color={task.priority === 'High' ? '#D97706' : colors.primary} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.taskTitle, { color: colors.textPrimary }]}>{task.title}</Text>
+                  <Text style={[styles.taskMeta, { color: colors.textMuted }]}> 
+                    {[task.cropName, task.dueDate, task.priority ? `${task.priority} Priority` : null].filter(Boolean).join(' • ')}
+                  </Text>
+                </View>
+                <CheckCircle2 size={20} color={colors.textMuted} />
+              </View>
+            ))
+          )}
         </View>
 
         {/* 8. Krishi Jagran Live Agri News Section */}
@@ -672,7 +676,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         visible={isWeatherModalOpen}
         language={language}
         weatherData={weatherData}
-        activeCropName={activeCropName}
+        activeCropName={allCrops[0]?.name || allCrops[0]?.custom_name}
         onClose={() => setIsWeatherModalOpen(false)}
       />
 
@@ -820,10 +824,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  brandLogoEmoji: {
-    fontSize: 16,
-    includeFontPadding: false,
-  },
   brandTitleText: {
     fontSize: 17,
     fontWeight: '800',
@@ -848,17 +848,6 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: '800',
     marginTop: 2,
-  },
-  emojiGlyph: {
-    fontSize: 22,
-    fontWeight: 'normal',
-    includeFontPadding: false,
-    paddingHorizontal: 4,
-    lineHeight: 32,
-  },
-  cursorText: {
-    color: '#0D6832',
-    fontWeight: '400',
   },
   locationButton: {
     flexDirection: 'row',

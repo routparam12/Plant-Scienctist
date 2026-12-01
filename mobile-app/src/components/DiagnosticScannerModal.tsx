@@ -25,7 +25,6 @@ import {
   Sparkles,
   Info,
   Leaf,
-  Mic,
 } from 'lucide-react-native';
 import { diagnoseCropImage, getUserCrops, createUserCrop } from '../services/apiClient';
 import { AppLanguage, DiagnosticResult } from '../types';
@@ -49,7 +48,6 @@ export const DiagnosticScannerModal: React.FC<DiagnosticScannerModalProps> = ({
   const { colors, isDark } = useTheme();
   const [imageUri, setImageUri] = useState<string | null>(null);
   const [userNotes, setUserNotes] = useState('');
-  const [isDictating, setIsDictating] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [scanResult, setScanResult] = useState<DiagnosticResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -119,19 +117,6 @@ export const DiagnosticScannerModal: React.FC<DiagnosticScannerModalProps> = ({
     } catch (e: any) {
       Alert.alert('Gallery Error', e.message);
     }
-  };
-
-  const handleSimulateDictation = () => {
-    setIsDictating(true);
-    setTimeout(() => {
-      const spokenText =
-        language === 'hi'
-          ? 'पत्तियों में ऊपर की ओर घुमाव है, निचले तने पर भूरे रंग के धब्बे हैं और फल गिर रहे हैं।'
-          : 'Leaves are yellowing with upward curling along upper margins and dark spots on lower stem.';
-      setUserNotes((prev) => (prev ? `${prev} ${spokenText}` : spokenText));
-      setIsDictating(false);
-      setErrorMsg(null);
-    }, 1000);
   };
 
   const handleDiagnose = async () => {
@@ -323,33 +308,12 @@ export const DiagnosticScannerModal: React.FC<DiagnosticScannerModalProps> = ({
             </View>
           )}
 
-          {/* Farmer Notes Input with Inline Speech Dictation */}
+          {/* Farmer Notes Input */}
           <View style={[styles.notesCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
             <View style={styles.notesCardHeader}>
               <Text style={[styles.sectionLabel, { color: colors.textPrimary, flex: 1, marginBottom: 0 }]}>
                 {language === 'hi' ? 'लक्षण व विवरण (ऐच्छिक)' : 'Farmer Symptoms & Observations'}
               </Text>
-
-              <Pressable
-                style={[
-                  styles.inlineMicBtn,
-                  { backgroundColor: colors.accentBg, borderColor: colors.border },
-                  isDictating && { backgroundColor: colors.primary },
-                ]}
-                onPress={handleSimulateDictation}
-                disabled={isDictating}
-              >
-                {isDictating ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
-                ) : (
-                  <>
-                    <Mic size={12} color={colors.primary} />
-                    <Text style={[styles.inlineMicBtnText, { color: colors.primary }]}>
-                      {language === 'hi' ? 'बोलकर बताएं' : 'Speak Symptoms'}
-                    </Text>
-                  </>
-                )}
-              </Pressable>
             </View>
 
             <TextInput
@@ -408,7 +372,7 @@ export const DiagnosticScannerModal: React.FC<DiagnosticScannerModalProps> = ({
                     {!imageUri && !userNotes.trim()
                       ? language === 'hi'
                         ? 'फोटो लें या लक्षण बताएं'
-                        : 'Snap Photo or Speak Symptoms'
+                        : 'Snap Photo or Describe Symptoms'
                       : 'Run AI Diagnosis'}
                   </Text>
                 </View>

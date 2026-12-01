@@ -454,10 +454,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         {/* 8. App Branding Footer */}
         <View style={styles.brandingFooter}>
           <Text style={[styles.brandingTitle, { color: colors.textSecondary }]}>
-            Plant Scientist 🪻 • v2.6 Mobile Release
+            Plant Scientist • v2.6 Mobile Release
           </Text>
           <Text style={[styles.brandingSub, { color: colors.textMuted }]}>
-            ICAR AGRICULTURAL RESEARCH & AI PATHOLOGY PARTNER
+            AGRICULTURAL RESEARCH & AI PATHOLOGY PARTNER
           </Text>
         </View>
 

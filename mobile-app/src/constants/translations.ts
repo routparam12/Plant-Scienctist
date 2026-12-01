@@ -65,7 +65,7 @@ export const TRANSLATIONS: Record<AppLanguage, Record<string, string>> = {
 
     // Expert
     'expert.title': 'Field Experts',
-    'expert.subtitle': 'Consult certified ICAR & university agricultural scientists',
+    'expert.subtitle': 'Consult agricultural specialists and agronomy experts',
     'expert.bookCall': 'Book a Call',
     'expert.chat': 'Chat',
 
@@ -183,7 +183,7 @@ export const TRANSLATIONS: Record<AppLanguage, Record<string, string>> = {
 
     // Expert
     'expert.title': 'कृषि विशेषज्ञ',
-    'expert.subtitle': 'प्रमाणित कृषि वैज्ञानिकों से परामर्श लें',
+    'expert.subtitle': 'कृषि विशेषज्ञों से परामर्श लें',
     'expert.bookCall': 'कॉल बुक करें',
     'expert.chat': 'चैट करें',
 

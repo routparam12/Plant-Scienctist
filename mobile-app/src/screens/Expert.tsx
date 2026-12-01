@@ -16,7 +16,6 @@ import {
   Phone,
   MapPin,
   Star,
-  ShieldCheck,
   X,
   CreditCard,
   MessageSquare,
@@ -217,6 +216,8 @@ export const ExpertScreen: React.FC<ExpertScreenProps> = ({
               })}
             </ScrollView>
 
+            <Text style={[styles.demoNotice, { color: colors.textMuted }]}>Demo experts — sample profiles and bookings</Text>
+
             {/* Expert Cards */}
             <View style={styles.expertsList}>
               {filteredAgronomists.map((agronomist) => (
@@ -244,17 +245,13 @@ export const ExpertScreen: React.FC<ExpertScreenProps> = ({
                           <Text style={[styles.expertName, { color: colors.textPrimary }]}>
                             {agronomist.name}
                           </Text>
-                          <View style={[styles.icarBadge, { backgroundColor: colors.accentBg }]}>
-                            <ShieldCheck size={11} color={colors.primary} />
-                            <Text style={[styles.icarBadgeText, { color: colors.primary }]}>ICAR</Text>
-                          </View>
                         </View>
 
                         <Text style={[styles.expertTitle, { color: colors.textSecondary }]}>
                           {agronomist.title}
                         </Text>
                         <Text style={[styles.expertMeta, { color: colors.textMuted }]}>
-                          {agronomist.institution} • {agronomist.experienceYears} YRS EXP
+                          {agronomist.experienceYears} YRS EXPERIENCE • DEMO PROFILE
                         </Text>
                       </View>
                     </View>
@@ -345,7 +342,7 @@ export const ExpertScreen: React.FC<ExpertScreenProps> = ({
                   No active consultation bookings
                 </Text>
                 <Text style={[styles.emptySub, { color: colors.textMuted }]}>
-                  Book a video consultation with verified ICAR agronomists anytime.
+                  Browse the demo expert profiles to preview the booking flow.
                 </Text>
                 <Pressable
                   style={[styles.browseExpertsBtn, { backgroundColor: colors.primary }]}
@@ -681,7 +678,7 @@ export const ExpertScreen: React.FC<ExpertScreenProps> = ({
                       {activeVideoCallBooking.agronomistName}
                     </Text>
                     <Text style={styles.videoDoctorSub}>
-                      LIVE ICAR TELE-AGRONOMY • ENCRYPTED
+                      DEMO CONSULTATION PREVIEW
                     </Text>
                   </View>
                 </View>
@@ -840,9 +837,14 @@ const styles = StyleSheet.create({
   },
   specialtyCarousel: {
     gap: 8,
-    paddingHorizontal: 20,
+    paddingHorizontal: 0,
     paddingBottom: 4,
     marginBottom: 16,
+  },
+  demoNotice: {
+    fontSize: 12,
+    fontWeight: '600',
+    marginBottom: 12,
   },
   specChip: {
     paddingVertical: 8,
@@ -893,19 +895,6 @@ const styles = StyleSheet.create({
   },
   expertName: {
     fontSize: 14,
-    fontWeight: '800',
-  },
-  icarBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    borderRadius: 8,
-    gap: 3,
-  },
-  icarBadgeText: {
-    fontSize: 9,
-    fontFamily: 'monospace',
     fontWeight: '800',
   },
   expertTitle: {

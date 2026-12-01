@@ -125,7 +125,7 @@ function MainAppContent() {
       <SafeAreaView style={[styles.loadingContainer, { backgroundColor: colors.bg }]}>
         <ExpoStatusBar style={isDark ? 'light' : 'dark'} />
         <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={[styles.loadingText, { color: colors.primary }]}>Plant Scientist 🪻</Text>
+        <Text style={[styles.loadingText, { color: colors.primary }]}>Plant Scientist</Text>
       </SafeAreaView>
     );
   }
