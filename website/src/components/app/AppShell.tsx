@@ -12,6 +12,7 @@ import {
   Sprout,
 } from 'lucide-react';
 import { apiFetchJson } from '@/lib/apiClient';
+import { BrandLogo } from '@/components/BrandLogo';
 import type { AuthUser, ProfileResponse } from '@/lib/types';
 
 interface AppShellProps {
@@ -103,12 +104,13 @@ export function AppShell({ user, profile, children }: AppShellProps) {
       >
         <div className="flex flex-col">
           {/* Crisp wordmark */}
-          <div className="flex h-14 items-center border-b border-[#E5E8E3] px-5">
+          <div className="flex h-14 items-center border-b border-[#E5E8E3] px-4">
             <Link
               href="/app"
-              className="text-[12px] font-semibold tracking-[0.11em] text-[#202B25] uppercase transition-colors duration-150 hover:text-[#285B43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#285B43]"
+              className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.11em] text-[#202B25] uppercase transition-colors duration-150 hover:text-[#285B43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#285B43]"
             >
-              PLANT SCIENTIST
+              <BrandLogo size={26} />
+              <span>PLANT SCIENTIST</span>
             </Link>
           </div>
 
@@ -213,13 +215,16 @@ export function AppShell({ user, profile, children }: AppShellProps) {
 
       {/* Mobile Compact Top Header (<1024px) */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E5E8E3] bg-[#FFFFFF] px-4 lg:hidden">
-        <div className="min-w-0">
-          <p className="text-[11px] font-semibold tracking-[0.08em] text-[#747D76] uppercase">
-            PLANT SCIENTIST
-          </p>
-          <p className="truncate text-[15px] font-semibold leading-tight text-[#202B25]">
-            {mobileTitle}
-          </p>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <BrandLogo size={28} />
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold tracking-[0.08em] text-[#747D76] uppercase">
+              PLANT SCIENTIST
+            </p>
+            <p className="truncate text-[15px] font-semibold leading-tight text-[#202B25]">
+              {mobileTitle}
+            </p>
+          </div>
         </div>
 
         <div className="relative" ref={menuRef}>

@@ -30,8 +30,8 @@ import {
   Settings,
   Edit3,
   BookOpen,
-  Sprout,
 } from 'lucide-react-native';
+import { BrandLogo } from '../components/BrandLogo';
 import * as WebBrowser from 'expo-web-browser';
 import * as Location from 'expo-location';
 import { getFarms, getUserCrops, getProfile, getHomeContext, updateUserLocation } from '../services/apiClient';
@@ -333,9 +333,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <View style={{ flex: 1, marginRight: 12 }}>
             {/* App Name & Logo Branding Bar */}
             <View style={styles.brandRow}>
-              <View style={[styles.brandLogoBox, { backgroundColor: colors.accentBg }]}>
-                <Sprout size={20} color={colors.primary} />
-              </View>
+              <BrandLogo size={34} />
               <Text style={[styles.brandTitleText, { color: colors.primary }]}>
                 Plant Scientist
               </Text>
@@ -816,13 +814,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     marginBottom: 8,
-  },
-  brandLogoBox: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   brandTitleText: {
     fontSize: 17,

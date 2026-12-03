@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Plant Scientist icon">
+  <circle cx="128" cy="128" r="124" fill="#FFFFFF" />
+  <circle cx="128" cy="128" r="102" fill="#185120" />
+  <circle cx="128" cy="128" r="78" fill="#3B7741" opacity="0.48" />
+  <circle cx="128" cy="128" r="54" fill="#568C5A" opacity="0.50" />
+  <path
+    d="M 96 172 Q 128 179 160 172"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="2.25"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+  <path
+    d="M 123 136 C 101 135 87 120 84 100 C 104 100 119 115 123 136 Z"
+    fill="#80C783"
+  />
+  <path
+    d="M 130 124 C 135 103 151 87 171 85 C 168 106 151 120 130 124 Z"
+    fill="#A6D5A9"
+  />
+  <rect x="120.5" y="114" width="15" height="50" rx="2" fill="#CAE7CB" />
+  <path
+    d="M 128 80 C 138 96 137 115 128 126 C 119 115 118 96 128 80 Z"
+    fill="#FFFFFF"
+  />
+  <circle cx="81" cy="98" r="7.5" fill="#FFFFFF" />
+  <circle cx="174" cy="83" r="7.5" fill="#FFFFFF" />
+  <circle cx="128" cy="60" r="9.5" fill="#F8F8C6" />
+</svg>

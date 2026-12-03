@@ -1,4 +1,5 @@
 import logging
+import re
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from typing import List, Optional, Dict, Any
@@ -17,6 +18,15 @@ from app.services.storage_service import storage_service
 
 logger = logging.getLogger(__name__)
 
+_TRAILING_PAREN_RE = re.compile(r"\s*\([^)]*\)\s*$")
+
+
+def _clean_crop_label(value: Optional[str]) -> Optional[str]:
+    """Strip trailing cultivar/local parenthetical labels (e.g. 'Chilli (Teja)' -> 'Chilli')."""
+    if not value:
+        return value
+    return _TRAILING_PAREN_RE.sub("", value).strip()
+
 
 class CropService:
     @staticmethod
@@ -34,7 +44,16 @@ class CropService:
                 .execute()
             )
             items = res.data or []
-            return [CropCatalogItem(**item) for item in items]
+            catalog: List[CropCatalogItem] = []
+            for item in items:
+                cleaned = {
+                    **item,
+                    "name": _clean_crop_label(item.get("name")) or item.get("name", ""),
+                    "hindi_name": _clean_crop_label(item.get("hindi_name")) or item.get("hindi_name", ""),
+                    "marathi_name": _clean_crop_label(item.get("marathi_name")) or item.get("marathi_name", ""),
+                }
+                catalog.append(CropCatalogItem(**cleaned))
+            return catalog
         except Exception:
             logger.exception("Failed to query crops catalog from database")
             raise UpstreamError("Crops catalog temporarily unavailable")
@@ -153,7 +172,7 @@ class CropService:
                     "created_at": top_diag.get("created_at"),
                 }
 
-            crop_name = cat.get("name") or c.get("custom_name") or "Crop"
+            crop_name = _clean_crop_label(cat.get("name")) or c.get("custom_name") or "Crop"
 
             result.append(
                 UserCropResponse(
@@ -161,8 +180,8 @@ class CropService:
                     user_id=c["user_id"],
                     crop_type_id=c.get("crop_type_id"),
                     name=crop_name,
-                    hindi_name=cat.get("hindi_name"),
-                    marathi_name=cat.get("marathi_name"),
+                    hindi_name=_clean_crop_label(cat.get("hindi_name")),
+                    marathi_name=_clean_crop_label(cat.get("marathi_name")),
                     variety=c.get("variety"),
                     acreage=float(c["acreage"]) if c.get("acreage") is not None else None,
                     category=cat.get("category", "General"),
@@ -255,15 +274,15 @@ class CropService:
         unresolved = [d for d in raw_diags if not d.get("resolved_at")]
         status_val = "needs_care" if needs_care(tasks, unresolved, now) else "on_track"
 
-        crop_name = cat.get("name") or c.get("custom_name") or "Crop"
+        crop_name = _clean_crop_label(cat.get("name")) or c.get("custom_name") or "Crop"
 
         return UserCropDetailResponse(
             id=c["id"],
             user_id=c["user_id"],
             crop_type_id=c.get("crop_type_id"),
             name=crop_name,
-            hindi_name=cat.get("hindi_name"),
-            marathi_name=cat.get("marathi_name"),
+            hindi_name=_clean_crop_label(cat.get("hindi_name")),
+            marathi_name=_clean_crop_label(cat.get("marathi_name")),
             variety=c.get("variety"),
             acreage=float(c["acreage"]) if c.get("acreage") is not None else None,
             category=cat.get("category", "General"),

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Loader2, Plus, Sprout, Trash2, X } from 'lucide-react';
 import { apiFetchJson, ApiError } from '@/lib/apiClient';
+import { cleanCropDisplayName } from '@/lib/validation';
 import type {
   CropCatalogItem,
   FarmResponse,
@@ -221,7 +222,7 @@ export default function CropsAndFarmsPage() {
                 <option value="">Choose from catalog...</option>
                 {catalog.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.name} ({item.variety})
+                    {cleanCropDisplayName(item.name)} ({item.variety})
                   </option>
                 ))}
               </select>

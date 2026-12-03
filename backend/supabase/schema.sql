@@ -64,42 +64,42 @@ create policy "Crops catalog is readable by everyone"
 insert into public.crops (id, name, hindi_name, marathi_name, variety, category, icon, season, growth_duration_days, stages, aliases)
 values
   (
-    'crop-tomato', 'Tomato (Abhinav)', 'टमाटर (अभिनव)', 'टोमॅटो (अभिनव)', 'Syngenta Abhinav F1', 'Tomato', '🍅', 'Kharif/Rabi', 110,
+    'crop-tomato', 'Tomato', 'टमाटर', 'टोमॅटो', 'Syngenta Abhinav F1', 'Tomato', '🍅', 'Kharif/Rabi', 110,
     '[{"key":"vegetative","days":30},{"key":"flowering","days":25},{"key":"fruiting","days":40},{"key":"harvest","days":15}]'::jsonb,
     array['tamatar', 'tomato', 'tamata', 'टमाटर', 'टोमॅटो']
   ),
   (
-    'crop-wheat', 'Wheat (GW-496)', 'गेहूं (जीडब्ल्यू-496)', 'गहू (जीडब्ल्यू-४९६)', 'ICAR GW-496 High Yield', 'Wheat', '🌾', 'Rabi', 125,
+    'crop-wheat', 'Wheat', 'गेहूं', 'गहू', 'ICAR GW-496 High Yield', 'Wheat', '🌾', 'Rabi', 125,
     '[{"key":"vegetative","days":45},{"key":"flowering","days":30},{"key":"grain_filling","days":35},{"key":"harvest","days":15}]'::jsonb,
     array['gehun', 'wheat', 'gehu', 'gahu', 'गेहूं', 'गहू']
   ),
   (
-    'crop-cotton', 'Cotton (BT-2)', 'कपास (बीटी-2)', 'कापूस (बीटी-२)', 'Bollgard II Hybrid', 'Cotton', '⚪', 'Kharif', 160,
+    'crop-cotton', 'Cotton', 'कपास', 'कापूस', 'Bollgard II Hybrid', 'Cotton', '⚪', 'Kharif', 160,
     '[{"key":"vegetative","days":50},{"key":"flowering","days":45},{"key":"fruiting","days":45},{"key":"harvest","days":20}]'::jsonb,
     array['kapas', 'cotton', 'kapus', 'कपास', 'कापूस']
   ),
   (
-    'crop-paddy', 'Paddy / Rice (Pusa 1121)', 'धान / चावल (पूसा 1121)', 'भात (पुसा ११२१)', 'Pusa Basmati 1121', 'Paddy', '🌾', 'Kharif', 140,
+    'crop-paddy', 'Paddy / Rice', 'धान / चावल', 'भात', 'Pusa Basmati 1121', 'Paddy', '🌾', 'Kharif', 140,
     '[{"key":"vegetative","days":50},{"key":"flowering","days":35},{"key":"grain_filling","days":40},{"key":"harvest","days":15}]'::jsonb,
     array['dhan', 'paddy', 'rice', 'chawal', 'bhat', 'धान', 'चावल', 'भात']
   ),
   (
-    'crop-chilli', 'Chilli (Teja)', 'हरी मिर्च (तेजा)', 'मिरची (तेजा)', 'Guntur Teja Hot', 'Spices', '🌶️', 'All Season', 150,
+    'crop-chilli', 'Chilli', 'हरी मिर्च', 'मिरची', 'Guntur Teja Hot', 'Spices', '🌶️', 'All Season', 150,
     '[{"key":"vegetative","days":40},{"key":"flowering","days":35},{"key":"fruiting","days":55},{"key":"harvest","days":20}]'::jsonb,
     array['mirch', 'chilli', 'mirchi', 'hari mirch', 'मिर्च', 'मिरची']
   ),
   (
-    'crop-onion', 'Onion (Bhima Super)', 'प्याज (भीमा सुपर)', 'कांदा (भीमा सुपर)', 'DOGR Bhima Super Red', 'Vegetable', '🧅', 'Rabi/Late Kharif', 120,
+    'crop-onion', 'Onion', 'प्याज', 'कांदा', 'DOGR Bhima Super Red', 'Vegetable', '🧅', 'Rabi/Late Kharif', 120,
     '[{"key":"vegetative","days":40},{"key":"vegetative_extension","days":35},{"key":"fruiting","days":35},{"key":"harvest","days":10}]'::jsonb,
     array['pyaaz', 'onion', 'kanda', 'pyaj', 'प्याज', 'कांदा']
   ),
   (
-    'crop-potato', 'Potato (Kufri Jyoti)', 'आलू (कुफरी ज्योति)', 'बटाटा (कुफरी ज्योती)', 'CPRI Kufri Jyoti', 'Vegetable', '🥔', 'Rabi', 100,
+    'crop-potato', 'Potato', 'आलू', 'बटाटा', 'CPRI Kufri Jyoti', 'Vegetable', '🥔', 'Rabi', 100,
     '[{"key":"vegetative","days":30},{"key":"flowering","days":25},{"key":"fruiting","days":35},{"key":"harvest","days":10}]'::jsonb,
     array['aalu', 'potato', 'batata', 'alu', 'आलू', 'बटाटा']
   ),
   (
-    'crop-soybean', 'Soybean (JS 335)', 'सोयाबीन (जेएस 335)', 'सोयाबीन (जेएस ३३५)', 'Jawahar JS-335', 'Oilseed', '🌱', 'Kharif', 95,
+    'crop-soybean', 'Soybean', 'सोयाबीन', 'सोयाबीन', 'Jawahar JS-335', 'Oilseed', '🌱', 'Kharif', 95,
     '[{"key":"vegetative","days":30},{"key":"flowering","days":25},{"key":"fruiting","days":30},{"key":"harvest","days":10}]'::jsonb,
     array['soybean', 'soya', 'soyabean', 'सोयाबीन']
   )

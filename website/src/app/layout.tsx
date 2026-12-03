@@ -27,11 +27,16 @@ export const metadata: Metadata = {
   title: 'Plant Scientist — Botanical Diagnostics & Crop Agronomy',
   description:
     'Editorial botanical web platform for plant pathology diagnosis, crop lifecycle tracking, multimodal AI agronomy assistance, and multilingual voice guidance.',
+  icons: {
+    icon: '/icon.svg',
+    apple: '/logo.png',
+  },
   openGraph: {
     title: 'Plant Scientist — Botanical Diagnostics & Crop Agronomy',
     description:
       'Editorial botanical web platform for plant pathology diagnosis, crop lifecycle tracking, multimodal AI agronomy assistance, and multilingual voice guidance.',
     type: 'website',
+    images: [{ url: '/logo.png', width: 512, height: 512, alt: 'Plant Scientist logo' }],
   },
 };
 

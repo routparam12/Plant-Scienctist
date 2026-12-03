@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { apiFetchJson, ApiError } from '@/lib/apiClient';
+import { cleanCropDisplayName } from '@/lib/validation';
 import type { CropCatalogItem, UserCropResponse } from '@/lib/types';
 import { derivePlantStatus, formatDisplayDate } from '../dashboardUtils';
 import {
@@ -413,7 +414,7 @@ export function MyPlantsClient({ initialCrops, catalog, initialError }: MyPlants
                       setCropTypeId(id);
                       const picked = catalog.find((item) => item.id === id);
                       if (picked && !customName.trim()) {
-                        setCustomName(picked.name);
+                        setCustomName(cleanCropDisplayName(picked.name));
                       }
                     }}
                     className="mt-1.5 h-10 w-full rounded-md border border-[#E5E8E3] bg-[#FFFFFF] px-3 text-[14px] text-[#202B25] focus:border-[#285B43] focus:outline-none"
@@ -421,7 +422,7 @@ export function MyPlantsClient({ initialCrops, catalog, initialError }: MyPlants
                     <option value="">Custom plant name</option>
                     {catalog.map((item) => (
                       <option key={item.id} value={item.id}>
-                        {item.name}
+                        {cleanCropDisplayName(item.name)}
                         {item.category ? ` — ${item.category}` : ''}
                       </option>
                     ))}

@@ -2,7 +2,8 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowRight, Sprout } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 import { apiFetchJson, ApiError } from '@/lib/apiClient';
 import { sanitizeRedirectPath } from '@/lib/validation';
 import type { ProfileResponse } from '@/lib/types';
@@ -121,7 +122,7 @@ function OnboardingContent() {
     <div className="min-h-screen bg-[#f5f4ee] px-5 py-12 text-[#182b2a] sm:px-8">
       <div className="mx-auto max-w-xl rounded-[24px] border border-[#182b2a]/[0.09] bg-white p-7 sm:p-10">
         <div className="flex items-center gap-2.5 text-[#2d7a56]">
-          <Sprout className="h-5 w-5" aria-hidden="true" />
+          <BrandLogo size={28} />
           <span className="text-[13px] font-semibold">Farmer Profile Setup</span>
         </div>
 

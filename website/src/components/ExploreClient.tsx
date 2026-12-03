@@ -8,19 +8,25 @@ import {
   EDITORIAL_BOTANICAL_PLANTS,
   FUTURE_PLANT_ID_ADAPTER,
 } from '@/lib/botanicalData';
-import { filterEditorialPlants, filterMasterCropCatalog } from '@/lib/validation';
+import {
+  filterEditorialPlants,
+  filterMasterCropCatalog,
+  getLocalizedCatalogCropLabel,
+} from '@/lib/validation';
 import type { CropCatalogItem, EditorialPlantEntry } from '@/lib/types';
 
 interface ExploreClientProps {
   initialCatalog: CropCatalogItem[];
   catalogError: string | null;
   initialSpecimenId?: string;
+  preferredLanguage?: string;
 }
 
 export function ExploreClient({
   initialCatalog,
   catalogError,
   initialSpecimenId,
+  preferredLanguage = 'en',
 }: ExploreClientProps) {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -239,7 +245,12 @@ export function ExploreClient({
           </div>
         ) : (
           <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {filteredCatalog.map((crop) => (
+            {filteredCatalog.map((crop) => {
+              const { primaryName, secondaryName } = getLocalizedCatalogCropLabel(
+                crop,
+                preferredLanguage
+              );
+              return (
               <div
                 key={crop.id}
                 className="flex flex-col justify-between rounded-[18px] border border-[#182b2a]/[0.08] bg-white p-5"
@@ -249,10 +260,10 @@ export function ExploreClient({
                     <span>{crop.category}</span>
                     {crop.season && <span>{crop.season}</span>}
                   </div>
-                  <h3 className="mt-2 text-[17px] font-semibold text-[#182b2a]">{crop.name}</h3>
-                  <p className="mt-0.5 text-[13px] text-[#586a65]">
-                    {crop.hindi_name} · {crop.marathi_name}
-                  </p>
+                  <h3 className="mt-2 text-[17px] font-semibold text-[#182b2a]">{primaryName}</h3>
+                  {secondaryName && (
+                    <p className="mt-0.5 text-[13px] text-[#586a65]">{secondaryName}</p>
+                  )}
                   <p className="mt-2 text-[13px] text-[#657671]">
                     Variety: <span className="font-medium text-[#2c3f3b]">{crop.variety}</span>
                   </p>
@@ -280,7 +291,8 @@ export function ExploreClient({
                   )}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

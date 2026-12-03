@@ -73,7 +73,7 @@ async def resolve_crop_memory(
         # 1. Fetch user's registered farm crops
         query = (
             supabase.table("farm_crops")
-            .select("id, crop_id, custom_name, planted_date, crops(name, hindi_name)")
+            .select("id, crop_type_id, custom_name, planted_date, crops(name, hindi_name)")
             .eq("user_id", user_id)
             .order("created_at", desc=True)
         )
@@ -82,10 +82,10 @@ async def resolve_crop_memory(
 
         matched_crop = None
 
-        # Filter by explicitly passed crop_id
+        # Filter by explicitly passed crop_id (farm_crops.id or farm_crops.crop_type_id)
         if crop_id:
             for c in user_crops:
-                if str(c.get("id")) == str(crop_id) or str(c.get("crop_id")) == str(crop_id):
+                if str(c.get("id")) == str(crop_id) or str(c.get("crop_type_id")) == str(crop_id):
                     matched_crop = c
                     break
 
@@ -139,7 +139,7 @@ async def resolve_crop_memory(
             supabase.table("farm_crop_tasks")
             .select("title")
             .eq("farm_crop_id", farm_crop_id)
-            .eq("status", "pending")
+            .eq("completed", False)
             .limit(2)
             .execute()
         )

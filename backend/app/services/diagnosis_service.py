@@ -8,6 +8,7 @@ from app.core.exceptions import NotFound, UpstreamError
 from app.schemas.diagnoses import DiagnosticResultResponse
 from app.services.storage_service import storage_service
 from app.services.crop_service import crop_service
+from app.services.gemini_client import agenerate_with_fallback, get_gemini_client
 
 # Pre-compiled high-accuracy pathology specimens for offline / resilient fallback
 SPECIMEN_KNOWLEDGE_BASE = [
@@ -106,21 +107,8 @@ SPECIMEN_KNOWLEDGE_BASE = [
 
 
 class DiagnosisService:
-    def __init__(self):
-        self._ai_client = None
-
     def _get_ai_client(self):
-        api_key = settings.gemini_api_key or os.getenv("GEMINI_API_KEY")
-        if not api_key:
-            return None
-        if self._ai_client is None:
-            try:
-                from google import genai
-                self._ai_client = genai.Client(api_key=api_key)
-            except Exception as e:
-                print(f"Warning: Failed to init google-genai client: {e}")
-                self._ai_client = None
-        return self._ai_client
+        return get_gemini_client()
 
     async def diagnose_crop(
         self,
@@ -203,16 +191,17 @@ Return a valid JSON object matching this schema:
                             )
                         contents.append(prompt)
 
+                        model_chain = settings.vision_model_chain
                         with langfuse_client.start_as_current_observation(
                             as_type="generation",
                             name="gemini-pathology-vision",
-                            model="gemini-3.5-flash",
+                            model=model_chain[0],
                             input=prompt,
                             metadata={"crop_hint": crop_hint, "language": language},
                         ) as gen_span:
-                            response = ai.models.generate_content(
-                                model="gemini-3.5-flash",
+                            response, model_used = await agenerate_with_fallback(
                                 contents=contents,
+                                models=model_chain,
                                 config=types.GenerateContentConfig(
                                     response_mime_type="application/json",
                                 ),
@@ -227,8 +216,14 @@ Return a valid JSON object matching this schema:
                                 }
 
                             gen_span.update(
+                                model=model_used,
                                 output=response.text,
                                 usage_details=usage,
+                                metadata={
+                                    "crop_hint": crop_hint,
+                                    "language": language,
+                                    "model_used": model_used,
+                                },
                             )
 
                         if response.text:

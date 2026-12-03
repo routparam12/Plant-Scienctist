@@ -19,6 +19,7 @@ import {
 import { matchAllowedProxyRoute } from './serverApi';
 import { resolveApiBaseUrl, buildApiUrl } from './api';
 import { EDITORIAL_BOTANICAL_PLANTS } from './botanicalData';
+import { cleanCropDisplayName, getLocalizedCatalogCropLabel } from './validation';
 
 test('email and OTP validation enforce backend OpenAPI constraints', () => {
   assert.equal(isValidEmail('farmer@example.com'), true);
@@ -248,4 +249,29 @@ test('resolveApiBaseUrl follows env priority order and NODE_ENV fallback', () =>
     if (prevNodeEnv === undefined) delete mutableEnv.NODE_ENV;
     else mutableEnv.NODE_ENV = prevNodeEnv;
   }
+});
+
+test('cleanCropDisplayName removes parenthetical cultivar suffix and hides Hindi when language is en', () => {
+  assert.equal(cleanCropDisplayName('Chilli (Teja)'), 'Chilli');
+  assert.equal(cleanCropDisplayName('हरी मिर्च (तेजा)'), 'हरी मिर्च');
+  assert.equal(cleanCropDisplayName('Paddy / Rice (Pusa 1121)'), 'Paddy / Rice');
+
+  const sampleCrop = {
+    name: 'Chilli (Teja)',
+    hindi_name: 'हरी मिर्च (तेजा)',
+    marathi_name: 'मिरची (तेजा)',
+  };
+
+  assert.deepEqual(getLocalizedCatalogCropLabel(sampleCrop, 'en'), {
+    primaryName: 'Chilli',
+    secondaryName: null,
+  });
+  assert.deepEqual(getLocalizedCatalogCropLabel(sampleCrop, 'hi'), {
+    primaryName: 'Chilli',
+    secondaryName: 'हरी मिर्च',
+  });
+  assert.deepEqual(getLocalizedCatalogCropLabel(sampleCrop, 'mr'), {
+    primaryName: 'Chilli',
+    secondaryName: 'मिरची',
+  });
 });

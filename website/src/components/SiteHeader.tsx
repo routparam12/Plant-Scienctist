@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Sprout, User, X } from 'lucide-react';
+import { Menu, User, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface SiteHeaderProps {
   isAuthenticated?: boolean;
@@ -28,9 +29,7 @@ export function SiteHeader({ isAuthenticated = false }: SiteHeaderProps) {
           href="/"
           className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 font-semibold tracking-tight text-[#182b2a] text-[17px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2d7a56]"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#182b2a]/15 bg-white/80 text-[#2d7a56]">
-            <Sprout className="h-4 w-4" aria-hidden="true" />
-          </span>
+          <BrandLogo size={32} />
           <span>Plant Scientist</span>
         </Link>
 

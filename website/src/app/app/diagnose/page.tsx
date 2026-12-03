@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { apiFetchJson, ApiError } from '@/lib/apiClient';
 import {
+  cleanCropDisplayName,
   extractBackendNextSteps,
   formatConfidencePercent,
   validateUploadFile,
@@ -288,11 +289,14 @@ function DiagnoseWorkspace() {
               )}
               {catalog.length > 0 && (
                 <optgroup label="Master crops catalog">
-                  {catalog.map((crop) => (
-                    <option key={crop.id} value={`catalog:${crop.name}`}>
-                      {crop.name}
-                    </option>
-                  ))}
+                  {catalog.map((crop) => {
+                    const displayCropName = cleanCropDisplayName(crop.name);
+                    return (
+                      <option key={crop.id} value={`catalog:${displayCropName}`}>
+                        {displayCropName}
+                      </option>
+                    );
+                  })}
                 </optgroup>
               )}
             </select>

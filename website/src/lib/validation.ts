@@ -151,6 +151,40 @@ export function filterEditorialPlants(
   });
 }
 
+/**
+ * Strips parenthetical local/cultivar tags (e.g. "Chilli (Teja)" -> "Chilli", "हरी मिर्च (तेजा)" -> "हरी मिर्च")
+ * because variety is already rendered separately.
+ */
+export function cleanCropDisplayName(name: string | null | undefined): string {
+  if (!name || typeof name !== 'string') return '';
+  return name.replace(/\s*\([^)]*\)\s*$/, '').trim();
+}
+
+/**
+ * Returns language-appropriate catalog crop display names:
+ * - 'en' (default): English only (no Hindi/Marathi secondary line)
+ * - 'hi': English + Hindi only
+ * - 'mr': English + Marathi only
+ */
+export function getLocalizedCatalogCropLabel(
+  crop: Pick<CropCatalogItem, 'name' | 'hindi_name' | 'marathi_name'>,
+  language = 'en'
+): { primaryName: string; secondaryName: string | null } {
+  const normalizedLang = (language || 'en').trim().toLowerCase();
+  const primaryName = cleanCropDisplayName(crop.name) || crop.name.trim();
+
+  if (normalizedLang.startsWith('hi')) {
+    const hi = cleanCropDisplayName(crop.hindi_name);
+    return { primaryName, secondaryName: hi || null };
+  }
+  if (normalizedLang.startsWith('mr')) {
+    const mr = cleanCropDisplayName(crop.marathi_name);
+    return { primaryName, secondaryName: mr || null };
+  }
+
+  return { primaryName, secondaryName: null };
+}
+
 export function filterMasterCropCatalog(
   items: CropCatalogItem[],
   query: string,

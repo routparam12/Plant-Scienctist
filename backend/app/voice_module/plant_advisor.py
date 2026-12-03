@@ -1,10 +1,16 @@
 # backend/app/voice_module/plant_advisor.py
 
-import os
 import re
 import logging
-from typing import Optional, List, Dict, Any, Union
+from typing import Optional, List
+from pydantic import BaseModel, Field
+
 from app.core.config import settings
+from app.services.gemini_client import (
+    agenerate_with_fallback,
+    generate_with_fallback,
+    get_gemini_client,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -53,21 +59,52 @@ DEFAULT_FALLBACK = {
     "en": "Your plant inquiry has been noted. Please inspect soil moisture, sunlight, and check under leaves for pests. Mention specific symptoms for tailored guidance.",
 }
 
-_gemini_client = None
+_GREETING_TOKENS = {
+    "namaste", "namaskar", "hello", "hi", "hey", "pranam",
+    "नमस्ते", "प्रणाम", "राम", "ram",
+}
+_THANKS_TOKENS = {
+    "thanks", "thank", "you", "dhanyawad", "shukriya",
+    "धन्यवाद", "शुक्रिया",
+}
+
 
 def _get_gemini():
-    global _gemini_client
-    api_key = settings.gemini_api_key or os.getenv("GEMINI_API_KEY")
-    if not api_key:
+    return get_gemini_client()
+
+
+def _match_fast_greeting_or_thanks(clean_query: str, target_lang: str) -> Optional[str]:
+    """
+    Fast pre-LLM check for standalone greetings or thanks without consuming Gemini quota.
+    Requires exact/short standalone phrasing so crop names like 'chilli' never trigger on 'hi'.
+    """
+    if not clean_query:
         return None
-    if _gemini_client is None:
-        try:
-            from google import genai
-            _gemini_client = genai.Client(api_key=api_key)
-        except Exception as e:
-            print(f"Warning: Failed to initialize Google GenAI client in plant_advisor: {e}")
-            _gemini_client = None
-    return _gemini_client
+    normalized = re.sub(r"[^\w\u0900-\u097F\s]", " ", clean_query.lower()).strip()
+    tokens = [tok for tok in normalized.split() if tok]
+    if not tokens or len(tokens) > 4:
+        return None
+
+    token_set = set(tokens)
+    allowed_set = _GREETING_TOKENS | _THANKS_TOKENS | {"ji", "sir", "friend", "bhai", "जी", "भाई"}
+    if not token_set.issubset(allowed_set):
+        return None
+
+    if token_set & _THANKS_TOKENS:
+        return (
+            "आपका स्वागत है! जब भी फसल से जुड़ा कोई सवाल हो या पत्ती की जांच करनी हो, मुझे बताएं।"
+            if target_lang == "hi"
+            else "You are welcome! Feel free to ask anytime you need crop advice or a leaf scan."
+        )
+
+    if token_set & _GREETING_TOKENS:
+        return (
+            "नमस्ते किसान भाई! मैं आपका प्लांट साइंटिस्ट सहायक हूँ। अपनी फसल का नाम और जो समस्या आ रही है वह बताएं।"
+            if target_lang == "hi"
+            else "Hello farmer friend! I am your Plant Scientist assistant. Please tell me your crop name and the issue you are observing."
+        )
+
+    return None
 
 
 def get_plant_diagnosis(
@@ -88,6 +125,12 @@ def get_plant_diagnosis(
         return DEFAULT_FALLBACK.get(language, DEFAULT_FALLBACK["en"])
 
     target_lang = "hi" if language.startswith("hi") else "en"
+    clean_query = query.strip()
+
+    fast_greeting = _match_fast_greeting_or_thanks(clean_query, target_lang)
+    if fast_greeting is not None:
+        return fast_greeting
+
     ai = _get_gemini()
 
     if ai:
@@ -114,9 +157,9 @@ Instructions:
 3. Keep it purely text suitable for text-to-speech reading. Do not use markdown headers, asterisks, bullet points, or emojis.
 4. Language: {lang_instr}"""
 
-            response = ai.models.generate_content(
-                model="gemini-3.5-flash",
+            response, _ = generate_with_fallback(
                 contents=prompt,
+                models=settings.fast_model_chain,
             )
             if response.text and response.text.strip():
                 clean_text = response.text.strip().replace("*", "").replace("#", "").strip()
@@ -147,9 +190,6 @@ Instructions:
         return f"Your query regarding {crop_name} has been noted. Please inspect leaf underside and soil moisture, or take a photo scan in the app for an instant report."
 
     return DEFAULT_FALLBACK.get(target_lang, DEFAULT_FALLBACK["en"])
-
-
-from pydantic import BaseModel, Field
 
 
 class StructuredAdvisoryResult(BaseModel):
@@ -184,6 +224,20 @@ async def get_structured_plant_advisory(
     """
     target_lang = "hi" if (language or "hi").startswith("hi") else "en"
     clean_query = (query or "").strip()
+
+    if not images_bytes:
+        fast_greeting = _match_fast_greeting_or_thanks(clean_query, target_lang)
+        if fast_greeting is not None:
+            return StructuredAdvisoryResult(
+                intent="greeting",
+                reply_text=fast_greeting,
+                confidence=0.95,
+                is_followup=False,
+                crop_name=crop_name,
+                crop_type_id=crop_type_id,
+                source="offline_reference",
+            )
+
     ai = _get_gemini()
 
     # 1. Gemini Multimodal Analysis
@@ -246,21 +300,24 @@ Critical Guidelines:
             from langfuse import get_client
             langfuse_client = get_client()
 
+            model_chain = settings.vision_model_chain if images_bytes else settings.fast_model_chain
+            base_metadata = {
+                "crop": crop_name,
+                "crop_type_id": crop_type_id,
+                "has_images": bool(images_bytes),
+                "confidence_threshold": confidence_threshold,
+            }
+
             with langfuse_client.start_as_current_observation(
                 as_type="generation",
                 name="gemini-plant-advisory",
-                model="gemini-3.5-flash",
+                model=model_chain[0],
                 input=prompt,
-                metadata={
-                    "crop": crop_name,
-                    "crop_type_id": crop_type_id,
-                    "has_images": bool(images_bytes),
-                    "confidence_threshold": confidence_threshold,
-                },
+                metadata=base_metadata,
             ) as gen_span:
-                response = ai.models.generate_content(
-                    model="gemini-3.5-flash",
+                response, model_used = await agenerate_with_fallback(
                     contents=contents,
+                    models=model_chain,
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
                     ),
@@ -275,8 +332,10 @@ Critical Guidelines:
                     }
 
                 gen_span.update(
+                    model=model_used,
                     output=response.text,
                     usage_details=usage,
+                    metadata={**base_metadata, "model_used": model_used},
                 )
 
             if response.text and response.text.strip():

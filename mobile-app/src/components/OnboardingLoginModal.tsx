@@ -15,7 +15,8 @@ import {
   UIManager,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Mail, Phone, KeyRound, CheckCircle2, ArrowRight, ShieldCheck, Globe, Info, Sprout } from 'lucide-react-native';
+import { Mail, Phone, KeyRound, CheckCircle2, ArrowRight, ShieldCheck, Globe, Info } from 'lucide-react-native';
+import { BrandLogo } from './BrandLogo';
 import { requestOtp, verifyOtp } from '../services/apiClient';
 import { authStorage } from '../services/authStorage';
 import { AppLanguage } from '../types';
@@ -190,8 +191,8 @@ export const OnboardingLoginModal: React.FC<OnboardingLoginModalProps> = ({
 
             {/* Brand Header: Smooth 60fps layout animation */}
             <View style={[styles.brandHeader, keyboardVisible && styles.brandHeaderKeyboard]}>
-              <View style={[styles.logoBadge, keyboardVisible && styles.logoBadgeKeyboard]}>
-                <Sprout size={keyboardVisible ? 24 : 34} color="#0D6832" />
+              <View style={{ marginBottom: keyboardVisible ? 2 : 8 }}>
+                <BrandLogo size={keyboardVisible ? 48 : 64} />
               </View>
               <Text style={[styles.brandTitle, keyboardVisible && styles.brandTitleKeyboard]}>
                 Plant Scientist
@@ -474,21 +475,6 @@ const styles = StyleSheet.create({
   brandHeaderKeyboard: {
     marginBottom: 6,
     gap: 6,
-  },
-  logoBadge: {
-    width: 64,
-    height: 64,
-    borderRadius: 20,
-    backgroundColor: '#E8F5E9',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 8,
-  },
-  logoBadgeKeyboard: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
-    marginBottom: 2,
   },
   brandTitle: {
     fontSize: 24,

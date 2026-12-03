@@ -18,12 +18,6 @@ try:
 except ImportError:
     SR_AVAILABLE = False
 
-try:
-    from sarvamai import sarvamai
-    SARVAM_AVAILABLE = True
-except ImportError:
-    SARVAM_AVAILABLE = False
-
 
 class SpeechToText:
     """
