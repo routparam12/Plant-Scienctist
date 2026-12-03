@@ -1,0 +1,49 @@
+name: Frontend CI (Next.js)
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - "website/**"
+      - ".github/workflows/frontend.yml"
+  pull_request:
+    branches:
+      - master
+      - main
+    paths:
+      - "website/**"
+      - ".github/workflows/frontend.yml"
+
+jobs:
+  build-and-verify:
+    name: Typecheck & Build Website
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: website
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript check
+        run: npx tsc --noEmit
+
+      - name: Run Next.js production build
+        env:
+          NEXT_PUBLIC_API_URL: https://plant-scienctist.onrender.com
+          PLANT_SCIENTIST_API_URL: https://plant-scienctist.onrender.com
+        run: npm run build
