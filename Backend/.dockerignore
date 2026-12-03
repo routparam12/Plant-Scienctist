@@ -1,0 +1,20 @@
+# backend/.dockerignore
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+.git
+.gitignore
+.pytest_cache
+.mypy_cache
+*.log
+.idea
+.ruff_cache
+uploads
+docker-compose.yml
+Dockerfile
+README.md
