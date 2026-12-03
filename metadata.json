@@ -1,0 +1,7 @@
+{
+  "name": "Plant Scientist",
+  "description": "Editorial botanical web platform for plant pathology diagnosis, crop lifecycle tracking, multimodal AI agronomy assistance, and multilingual voice guidance.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f5f4ee;
+    color: #182b2a;
+  }
+
+  body {
+    background-color: #f5f4ee;
+    color: #182b2a;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle Image 1 warm sunlit paper aura */
+.botanical-canvas {
+  background-color: #f5f4ee;
+  background-image:
+    radial-gradient(ellipse 48% 52% at 62% 52%, rgba(226, 212, 179, 0.34), transparent 72%),
+    radial-gradient(ellipse 42% 45% at 78% 72%, rgba(182, 206, 187, 0.28), transparent 70%);
+}
+
+/* Subtle Image 2 optical scan beam for specimen analysis frame */
+@keyframes opticalScan {
+  0% {
+    transform: translateY(8%);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(78%);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateY(8%);
+    opacity: 0.72;
+  }
+}
+
+.optical-scan-beam {
+  animation: opticalScan 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optical-scan-beam {
+    animation: none;
+    transform: translateY(46%);
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Strictly scoped authenticated /app workspace tokens & typography */
+.app-workspace {
+  --app-bg: #F7F7F3;
+  --app-surface: #FFFFFF;
+  --app-text: #202B25;
+  --app-text-muted: #747D76;
+  --app-accent: #285B43;
+  --app-accent-tint: #E9F0E9;
+  --app-border: #E5E8E3;
+  --app-hover: #F1F4EF;
+
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--font-ibm-plex-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.app-workspace h1,
+.app-workspace h2,
+.app-workspace h3,
+.app-workspace h4,
+.app-workspace button,
+.app-workspace input,
+.app-workspace select,
+.app-workspace textarea {
+  font-family: var(--font-ibm-plex-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
