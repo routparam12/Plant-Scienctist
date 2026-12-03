@@ -11,8 +11,8 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
-import { formatConfidencePercent, validateUploadFile } from '@/lib/session';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
+import { formatConfidencePercent, validateUploadFile } from '@/lib/validation';
 import type {
   AssistantMessageResponse,
   MediaUploadResponse,

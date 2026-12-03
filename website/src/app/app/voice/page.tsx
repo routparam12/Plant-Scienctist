@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Loader2, Mic, Square, Volume2 } from 'lucide-react';
-import { apiFetchAudioBlob, apiFetchJson, ApiError } from '@/lib/botanicalData';
+import { apiFetchAudioBlob, apiFetchJson, ApiError } from '@/lib/apiClient';
 import type { UserCropResponse, VoiceQueryResponse, VoiceTranscribeResponse } from '@/lib/types';
 
 export default function VoiceAssistantPage() {

@@ -1,13 +1,12 @@
 import { NextResponse } from 'next/server';
 import { callBackendJson, getServerSession } from '@/lib/serverApi';
+import { fromUpstreamResult, guardCsrf } from '@/lib/routeHelper';
 import {
   buildSessionCookieHeader,
   encryptSession,
   isSecureRequest,
-  isValidEmail,
-  isValidOtp,
-  verifyCsrfRequest,
 } from '@/lib/session';
+import { isValidEmail, isValidOtp } from '@/lib/validation';
 import type { AuthSessionTokens, AuthUser, OtpVerifyResponse, ProfileResponse } from '@/lib/types';
 
 export async function GET(
@@ -56,9 +55,8 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ action: string }> }
 ) {
-  if (!verifyCsrfRequest(request)) {
-    return NextResponse.json({ detail: 'Request origin could not be verified.' }, { status: 403 });
-  }
+  const csrfError = guardCsrf(request);
+  if (csrfError) return csrfError;
 
   const secure = isSecureRequest(request);
   const { action } = await context.params;
@@ -120,9 +118,7 @@ export async function POST(
       jsonBody: { email },
       timeoutMs: 60000,
     });
-    return result.ok
-      ? NextResponse.json(result.data, { status: result.status })
-      : NextResponse.json({ detail: result.error || 'Unable to send OTP.' }, { status: result.status });
+    return fromUpstreamResult(result, secure);
   }
 
   if (action === 'otp-verify') {

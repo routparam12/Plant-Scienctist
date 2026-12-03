@@ -10,12 +10,12 @@ import {
   RotateCcw,
   Upload,
 } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
 import {
   extractBackendNextSteps,
   formatConfidencePercent,
   validateUploadFile,
-} from '@/lib/session';
+} from '@/lib/validation';
 import type {
   CropCatalogItem,
   DiagnosticResultResponse,

@@ -12,7 +12,7 @@ import {
   Sprout,
   X,
 } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
 import type { CropCatalogItem, UserCropResponse } from '@/lib/types';
 import { derivePlantStatus, formatDisplayDate } from '../dashboardUtils';
 import {

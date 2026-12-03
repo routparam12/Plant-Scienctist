@@ -14,12 +14,12 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
 import {
   extractBackendNextSteps,
   formatConfidencePercent,
   validateUploadFile,
-} from '@/lib/session';
+} from '@/lib/validation';
 import type { DiagnosticResultResponse, UserCropResponse } from '@/lib/types';
 import { formatDisplayDate, resolveMediaProxyUrl } from '../dashboardUtils';
 

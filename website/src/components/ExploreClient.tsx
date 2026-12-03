@@ -8,7 +8,7 @@ import {
   EDITORIAL_BOTANICAL_PLANTS,
   FUTURE_PLANT_ID_ADAPTER,
 } from '@/lib/botanicalData';
-import { filterEditorialPlants, filterMasterCropCatalog } from '@/lib/session';
+import { filterEditorialPlants, filterMasterCropCatalog } from '@/lib/validation';
 import type { CropCatalogItem, EditorialPlantEntry } from '@/lib/types';
 
 interface ExploreClientProps {

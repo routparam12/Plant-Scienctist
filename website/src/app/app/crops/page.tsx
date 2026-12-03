@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Loader2, Plus, Sprout, Trash2, X } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
 import type {
   CropCatalogItem,
   FarmResponse,

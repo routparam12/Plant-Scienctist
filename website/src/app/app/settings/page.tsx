@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Check, LogOut, RefreshCw } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
 import type { ProfileResponse } from '@/lib/types';
 
 export default function AppSettingsPage() {

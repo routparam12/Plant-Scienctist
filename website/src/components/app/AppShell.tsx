@@ -11,7 +11,7 @@ import {
   Settings,
   Sprout,
 } from 'lucide-react';
-import { apiFetchJson } from '@/lib/botanicalData';
+import { apiFetchJson } from '@/lib/apiClient';
 import type { AuthUser, ProfileResponse } from '@/lib/types';
 
 interface AppShellProps {
@@ -144,8 +144,10 @@ export function AppShell({ user, profile, children }: AppShellProps) {
               );
             })}
           </nav>
+        </div>
 
-          {/* Hairline + Secondary Navigation */}
+        {/* Bottom Secondary Navigation, User Profile & Logout */}
+        <div className="flex flex-col">
           <div className="mx-3 border-t border-[#E5E8E3]" />
           <nav aria-label="Account navigation" className="flex flex-col gap-0.5 px-2.5 py-3">
             {SECONDARY_NAV.map((item) => {
@@ -178,34 +180,34 @@ export function AppShell({ user, profile, children }: AppShellProps) {
               );
             })}
           </nav>
-        </div>
 
-        {/* Bottom User Profile & Logout */}
-        <div className="border-t border-[#E5E8E3] p-3">
-          <div className="flex items-center gap-2.5 px-1.5 py-1">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#E5E8E3] bg-[#F7F7F3] text-[11px] font-semibold text-[#202B25]"
-            >
-              {initials}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-medium leading-tight text-[#202B25]">
-                {displayName}
-              </p>
-              <p className="truncate text-[12px] leading-tight text-[#747D76]">{user.email}</p>
+          {/* Bottom User Profile & Logout */}
+          <div className="border-t border-[#E5E8E3] p-3">
+            <div className="flex items-center gap-2.5 px-1.5 py-1">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#E5E8E3] bg-[#F7F7F3] text-[11px] font-semibold text-[#202B25]"
+              >
+                {initials}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[13px] font-medium leading-tight text-[#202B25]">
+                  {displayName}
+                </p>
+                <p className="truncate text-[12px] leading-tight text-[#747D76]">{user.email}</p>
+              </div>
             </div>
-          </div>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            disabled={loggingOut}
-            className="mt-2 flex h-9 w-full items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium text-[#747D76] transition-colors duration-150 hover:bg-[#F1F4EF] hover:text-[#202B25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#285B43] disabled:opacity-60"
-          >
-            <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span>{loggingOut ? 'Signing out...' : 'Log out'}</span>
-          </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="mt-2 flex h-9 w-full items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium text-[#747D76] transition-colors duration-150 hover:bg-[#F1F4EF] hover:text-[#202B25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#285B43] disabled:opacity-60"
+            >
+              <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <span>{loggingOut ? 'Signing out...' : 'Log out'}</span>
+            </button>
+          </div>
         </div>
       </aside>
 

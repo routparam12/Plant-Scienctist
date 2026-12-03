@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { SiteHeader } from '@/components/SiteHeader';
 import { AuthFlowClient } from '@/components/AuthFlowClient';
 import { callBackendJson, getServerSession } from '@/lib/serverApi';
-import { sanitizeRedirectPath } from '@/lib/session';
+import { sanitizeRedirectPath } from '@/lib/validation';
 import type { AuthUser } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';

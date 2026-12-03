@@ -3,8 +3,8 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowRight, Sprout } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
-import { sanitizeRedirectPath } from '@/lib/session';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
+import { sanitizeRedirectPath } from '@/lib/validation';
 import type { ProfileResponse } from '@/lib/types';
 
 export default function OnboardingPage() {

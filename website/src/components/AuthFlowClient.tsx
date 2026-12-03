@@ -3,8 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, KeyRound, Mail, RefreshCw, ShieldCheck } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
-import { isValidEmail, isValidOtp, sanitizeRedirectPath } from '@/lib/session';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
+import { isValidEmail, isValidOtp, sanitizeRedirectPath } from '@/lib/validation';
 import type { AuthUser, ProfileResponse } from '@/lib/types';
 
 interface AuthFlowClientProps {

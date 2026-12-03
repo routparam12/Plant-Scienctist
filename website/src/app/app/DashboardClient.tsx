@@ -9,7 +9,7 @@ import {
   ScanLine,
   Sprout,
 } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
 import type { DiagnosticResultResponse, ProfileResponse, UserCropResponse } from '@/lib/types';
 import {
   buildRecentActivity,

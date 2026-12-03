@@ -10,7 +10,7 @@ import {
   ScanLine,
   Trash2,
 } from 'lucide-react';
-import { apiFetchJson, ApiError } from '@/lib/botanicalData';
+import { apiFetchJson, ApiError } from '@/lib/apiClient';
 import type { DiagnosticResultResponse, UserCropDetailResponse, UserCropResponse } from '@/lib/types';
 import {
   derivePlantStatus,

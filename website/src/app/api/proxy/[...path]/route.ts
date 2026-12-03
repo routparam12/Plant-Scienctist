@@ -1,20 +1,18 @@
 import { NextResponse } from 'next/server';
 import { callBackendBinary, callBackendJson, matchAllowedProxyRoute } from '@/lib/serverApi';
+import { fromUpstreamResult, guardCsrf } from '@/lib/routeHelper';
 import {
   buildSessionCookieHeader,
   isSecureRequest,
-  sanitizeProxySegments,
-  validateUploadFile,
-  verifyCsrfRequest,
 } from '@/lib/session';
+import { sanitizeProxySegments, validateUploadFile } from '@/lib/validation';
 
 async function handleProxy(
   request: Request,
   context: { params: Promise<{ path: string[] }> }
 ) {
-  if (!verifyCsrfRequest(request)) {
-    return NextResponse.json({ detail: 'Request origin could not be verified.' }, { status: 403 });
-  }
+  const csrfError = guardCsrf(request);
+  if (csrfError) return csrfError;
 
   const secure = isSecureRequest(request);
 
@@ -130,17 +128,7 @@ async function handleProxy(
     timeoutMs: segments[0] === 'diagnoses' || segments[0] === 'voice' || segments[0] === 'assistant' ? 60000 : 45000,
   });
 
-  const res = result.ok
-    ? NextResponse.json(result.data, { status: result.status })
-    : NextResponse.json({ detail: result.error || 'Request failed.' }, { status: result.status });
-
-  if (result.refreshedSessionHeader) {
-    res.headers.append('Set-Cookie', result.refreshedSessionHeader);
-  } else if (result.sessionExpired) {
-    res.headers.append('Set-Cookie', buildSessionCookieHeader('', true, secure));
-  }
-
-  return res;
+  return fromUpstreamResult(result, secure);
 }
 
 export async function GET(request: Request, context: { params: Promise<{ path: string[] }> }) {
