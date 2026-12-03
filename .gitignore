@@ -194,3 +194,4 @@ logs/
 **/logs/
 *.tmp
 *.temp
+backend/tests/

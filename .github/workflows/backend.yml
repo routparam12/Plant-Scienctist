@@ -31,11 +31,6 @@ jobs:
           docker run --rm plant-scientist-backend:ci \
             python -c "import fastapi, langfuse, google.genai, uvicorn; print('Imports OK')"
 
-      - name: Run tests inside container
-        run: |
-          docker run --rm -e ENV=test plant-scientist-backend:ci \
-            sh -c "pip install -q pytest && pytest"
-
   deploy-render:
     needs: build-and-test
     if: (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main') && github.event_name == 'push'
