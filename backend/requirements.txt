@@ -35,3 +35,4 @@ sarvamai
 # AI & LLM
 google-genai
 httpx
+langfuse==5.0.4
