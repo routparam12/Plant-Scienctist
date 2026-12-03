@@ -37,5 +37,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Render Deploy Hook
+        env:
+          HOOK_URL: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}
         run: |
-          curl -fsS -X POST "${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}"
+          if [ -z "$HOOK_URL" ]; then
+            echo "Error: RENDER_BACKEND_DEPLOY_HOOK secret is not set in GitHub Actions."
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK_URL"
